@@ -1,0 +1,2257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GraceSpace — Platform Design</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --sky: #1B6CA8;
+            --sky-light: #3A8FCC;
+            --sky-deep: #0D3F6B;
+            --gold: #C49A2A;
+            --gold-light: #E8C04A;
+            --cream: #FAF7F2;
+            --warm-white: #FFFCF5;
+            --parchment: #F2EDE3;
+            --charcoal: #1C1C1C;
+            --muted: #7A7065;
+            --soft: #B8B0A5;
+            --red: #C0392B;
+            --green: #1A7A45;
+            --pink: #E8C4C4;
+        }
+
+        body {
+            background: #080F1A;
+            background-image:
+                radial-gradient(ellipse at 15% 20%, rgba(27, 108, 168, 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 85% 70%, rgba(196, 154, 42, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(13, 63, 107, 0.15) 0%, transparent 70%);
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* HERO BANNER */
+        .hero {
+            width: 100%;
+            background: linear-gradient(160deg, #071326 0%, #0D3F6B 35%, #1B6CA8 65%, #0D3F6B 100%);
+            padding: 90px 40px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* grid overlay */
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 48px 48px;
+            pointer-events: none;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 60%, rgba(196, 154, 42, 0.18) 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 40%, rgba(58, 143, 204, 0.22) 0%, transparent 55%),
+                radial-gradient(ellipse at 50% 50%, rgba(13, 63, 107, 0.3) 0%, transparent 70%);
+        }
+
+        /* floating orbs */
+        .hero-orb {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-orb-1 {
+            width: 340px;
+            height: 340px;
+            background: radial-gradient(circle, rgba(27, 108, 168, 0.25) 0%, transparent 70%);
+            top: -80px;
+            right: -60px;
+            animation: orbFloat 8s ease-in-out infinite;
+        }
+
+        .hero-orb-2 {
+            width: 240px;
+            height: 240px;
+            background: radial-gradient(circle, rgba(196, 154, 42, 0.2) 0%, transparent 70%);
+            bottom: -60px;
+            left: -40px;
+            animation: orbFloat 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes orbFloat {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(20px, 15px);
+            }
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(196, 154, 42, 0.15);
+            border: 1px solid rgba(196, 154, 42, 0.35);
+            border-radius: 20px;
+            padding: 6px 18px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--gold-light);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-cross {
+            font-size: 56px;
+            margin-bottom: 20px;
+            display: block;
+            animation: float 4s ease-in-out infinite;
+            position: relative;
+            z-index: 2;
+            filter: drop-shadow(0 0 24px rgba(196, 154, 42, 0.5));
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(-2deg);
+            }
+
+            50% {
+                transform: translateY(-10px) rotate(2deg);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 64px;
+            font-weight: 700;
+            color: var(--warm-white);
+            letter-spacing: -2px;
+            line-height: 1.05;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 span {
+            color: var(--gold-light);
+            position: relative;
+        }
+
+        .hero h1 span::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            border-radius: 2px;
+        }
+
+        .hero-sub {
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 15px;
+            margin-top: 18px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            position: relative;
+            z-index: 2;
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+        }
+
+        .hero-version-badge {
+            display: inline-flex;
+            margin-top: 28px;
+            gap: 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .hero-stat-label {
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.4);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .hero-stat-divider {
+            width: 1px;
+            background: rgba(255, 255, 255, 0.15);
+            align-self: stretch;
+        }
+
+        /* LAYOUT */
+        .screens-wrapper {
+            width: 100%;
+            max-width: 1400px;
+            padding: 80px 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 100px;
+        }
+
+        .screen-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 16px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .screen-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--gold);
+            font-weight: 700;
+            background: rgba(196, 154, 42, 0.1);
+            border: 1px solid rgba(196, 154, 42, 0.25);
+            padding: 5px 14px;
+            border-radius: 20px;
+            margin-bottom: 4px;
+            width: fit-content;
+        }
+
+        .screen-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            color: var(--warm-white);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            line-height: 1.15;
+        }
+
+        .screen-desc {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.45);
+            max-width: 520px;
+            line-height: 1.75;
+        }
+
+        .screens-row {
+            display: flex;
+            gap: 32px;
+            align-items: flex-start;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        /* PHONE SHELL */
+        .phone-wrap {
+            position: relative;
+            flex-shrink: 0;
+            animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .phone-wrap:nth-child(1) {
+            animation-delay: 0.05s;
+        }
+
+        .phone-wrap:nth-child(2) {
+            animation-delay: 0.18s;
+        }
+
+        .phone-wrap:nth-child(3) {
+            animation-delay: 0.31s;
+        }
+
+        .phone-wrap:nth-child(4) {
+            animation-delay: 0.44s;
+        }
+
+        /* side buttons */
+        .phone-wrap::before {
+            content: '';
+            position: absolute;
+            left: -3px;
+            top: 100px;
+            width: 3px;
+            height: 50px;
+            background: linear-gradient(180deg, #2a3a50, #1a2a40);
+            border-radius: 3px 0 0 3px;
+            box-shadow: 0 36px 0 #1a2a40, 0 72px 0 #1a2a40;
+        }
+
+        .phone-wrap::after {
+            content: '';
+            position: absolute;
+            right: -3px;
+            top: 140px;
+            width: 3px;
+            height: 70px;
+            background: linear-gradient(180deg, #2a3a50, #1a2a40);
+            border-radius: 0 3px 3px 0;
+        }
+
+        .phone {
+            width: 320px;
+            min-width: 320px;
+            border-radius: 48px;
+            background: var(--warm-white);
+            box-shadow:
+                0 0 0 1.5px rgba(255, 255, 255, 0.12),
+                0 0 0 3px rgba(255, 255, 255, 0.04),
+                0 40px 100px rgba(0, 0, 0, 0.6),
+                0 8px 30px rgba(0, 0, 0, 0.4),
+                inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .phone::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 48px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .phone.dark {
+            background: #0E1520;
+        }
+
+        /* NOTCH */
+        .notch {
+            height: 36px;
+            background: inherit;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding-bottom: 4px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .notch-pill {
+            width: 100px;
+            height: 26px;
+            background: #0D0D0D;
+            border-radius: 0 0 18px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .notch-cam {
+            width: 8px;
+            height: 8px;
+            background: #1a1a1a;
+            border-radius: 50%;
+            border: 1.5px solid #2a2a2a;
+        }
+
+        .notch-speaker {
+            width: 36px;
+            height: 4px;
+            background: #1a1a1a;
+            border-radius: 2px;
+        }
+
+        /* STATUS BAR */
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 18px 2px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--charcoal);
+        }
+
+        .status-bar.light {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .status-icons {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 10px;
+        }
+
+        /* ============ SCREEN 1: FEED ============ */
+        .feed-screen {
+            background: var(--cream);
+        }
+
+        .app-header {
+            padding: 10px 18px 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--warm-white);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        }
+
+        .app-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--sky-deep);
+        }
+
+        .app-logo span {
+            color: var(--gold);
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .hicon {
+            width: 32px;
+            height: 32px;
+            background: var(--parchment);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--red);
+            border-radius: 50%;
+            position: relative;
+            top: -8px;
+            left: -8px;
+            margin-right: -8px;
+            border: 1.5px solid var(--warm-white);
+        }
+
+        /* Stories */
+        .stories-row {
+            display: flex;
+            gap: 10px;
+            padding: 12px 14px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            background: var(--warm-white);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .stories-row::-webkit-scrollbar {
+            display: none;
+        }
+
+        .story-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .story-ring {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            padding: 2.5px;
+            background: linear-gradient(135deg, var(--gold), var(--sky));
+        }
+
+        .story-ring.add {
+            background: var(--parchment);
+        }
+
+        .story-avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: var(--sky-light);
+            border: 2px solid var(--warm-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            overflow: hidden;
+        }
+
+        .story-name {
+            font-size: 9px;
+            color: var(--muted);
+            font-weight: 500;
+            max-width: 52px;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Feed Tabs */
+        .feed-tabs {
+            display: flex;
+            padding: 0 18px;
+            background: var(--warm-white);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        }
+
+        .feed-tab {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 10px 12px;
+            color: var(--muted);
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        .feed-tab.active {
+            color: var(--sky-deep);
+            border-bottom-color: var(--sky);
+        }
+
+        /* Post Card */
+        .post-card {
+            background: var(--warm-white);
+            margin: 8px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px 6px;
+        }
+
+        .post-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--sky-light), var(--sky-deep));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+            color: white;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .post-meta {
+            flex: 1;
+        }
+
+        .post-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--charcoal);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .verified {
+            color: var(--sky);
+            font-size: 11px;
+        }
+
+        .post-time {
+            font-size: 10px;
+            color: var(--soft);
+        }
+
+        .post-more {
+            font-size: 16px;
+            color: var(--soft);
+            cursor: pointer;
+        }
+
+        .post-image {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(160deg, #1B6CA8 0%, #0D3F6B 60%, #C49A2A 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .post-image-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.92);
+            text-align: center;
+            padding: 20px;
+            line-height: 1.5;
+            z-index: 1;
+            position: relative;
+        }
+
+        .post-image::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, rgba(196, 154, 42, 0.2), transparent 70%);
+        }
+
+        .verse-tag {
+            position: absolute;
+            bottom: 8px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(6px);
+            color: var(--gold-light);
+            font-size: 9px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .post-caption {
+            padding: 8px 14px 4px;
+            font-size: 12px;
+            color: var(--charcoal);
+            line-height: 1.5;
+        }
+
+        .post-caption b {
+            font-weight: 600;
+        }
+
+        .post-actions {
+            display: flex;
+            gap: 0;
+            padding: 6px 10px 10px;
+            border-top: 1px solid rgba(0, 0, 0, 0.04);
+            margin-top: 4px;
+        }
+
+        .paction {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 5px 8px;
+            font-size: 11px;
+            color: var(--muted);
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: 500;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .paction:hover {
+            background: var(--parchment);
+        }
+
+        .paction.active {
+            color: var(--sky);
+        }
+
+        .paction.praying {
+            color: var(--gold);
+        }
+
+        .paction-icon {
+            font-size: 14px;
+        }
+
+        /* Prayer Post */
+        .prayer-card {
+            background: linear-gradient(135deg, #F8F4EC, #EEE8D5);
+            margin: 8px 0;
+            border-left: 3px solid var(--gold);
+            padding: 12px 14px;
+        }
+
+        .prayer-label {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .prayer-text {
+            font-size: 12px;
+            color: var(--charcoal);
+            line-height: 1.6;
+            font-style: italic;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .prayer-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 8px;
+        }
+
+        .prayer-person {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .prayer-name {
+            font-size: 11px;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .pray-btn {
+            background: var(--gold);
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 14px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .pray-count {
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            display: flex;
+            background: var(--warm-white);
+            border-top: 1px solid rgba(0, 0, 0, 0.07);
+            padding: 8px 0 12px;
+        }
+
+        .bnav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            cursor: pointer;
+            padding: 4px 0;
+        }
+
+        .bnav-icon {
+            font-size: 20px;
+            line-height: 1;
+        }
+
+        .bnav-label {
+            font-size: 9px;
+            color: var(--soft);
+            font-weight: 500;
+        }
+
+        .bnav-item.active .bnav-icon {
+            filter: none;
+        }
+
+        .bnav-item.active .bnav-label {
+            color: var(--sky);
+        }
+
+        .bnav-post-btn {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--sky-light), var(--sky-deep));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+            margin-top: -8px;
+            box-shadow: 0 4px 14px rgba(27, 108, 168, 0.4);
+        }
+
+        /* ============ SCREEN 2: REELS / SHORT VIDEO ============ */
+        .reels-screen {
+            background: #000;
+        }
+
+        .reel-bg {
+            height: 480px;
+            background: linear-gradient(180deg, #0a1628 0%, #1B3A5C 30%, #1a4a2e 80%, #0d2a18 100%);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            overflow: hidden;
+        }
+
+        .reel-bg::before {
+            content: '✝';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -60%);
+            font-size: 80px;
+            color: rgba(255, 255, 255, 0.05);
+        }
+
+        .reel-overlay-text {
+            position: absolute;
+            top: 50%;
+            left: 18px;
+            right: 70px;
+            transform: translateY(-50%);
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: white;
+            font-weight: 700;
+            line-height: 1.3;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+        }
+
+        .reel-overlay-text em {
+            color: var(--gold-light);
+            font-style: italic;
+        }
+
+        .reel-verse-chip {
+            background: rgba(196, 154, 42, 0.2);
+            border: 1px solid rgba(196, 154, 42, 0.4);
+            color: var(--gold-light);
+            font-size: 9px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-top: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .reel-actions-side {
+            position: absolute;
+            right: 12px;
+            bottom: 100px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .reel-action {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            cursor: pointer;
+        }
+
+        .reel-action-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: white;
+        }
+
+        .reel-action-label {
+            font-size: 9px;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
+        }
+
+        .reel-avatar-ring {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), var(--sky));
+            padding: 2px;
+            position: relative;
+        }
+
+        .reel-avatar-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #1B3A5C;
+            border: 1.5px solid #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        .reel-follow-plus {
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--sky);
+            color: white;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1.5px solid black;
+        }
+
+        .reel-info {
+            padding: 10px 12px 4px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+        }
+
+        .reel-user {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .reel-username {
+            font-size: 13px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .reel-caption {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.75);
+            line-height: 1.4;
+        }
+
+        .reel-tags {
+            margin-top: 4px;
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .reel-tag {
+            font-size: 10px;
+            color: var(--sky-light);
+            font-weight: 600;
+        }
+
+        .reel-bar {
+            padding: 8px 12px;
+            background: #000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .reel-progress {
+            flex: 1;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .reel-progress-fill {
+            width: 40%;
+            height: 100%;
+            background: var(--gold);
+            border-radius: 2px;
+        }
+
+        .reel-time {
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* ============ SCREEN 3: PROFILE ============ */
+        .profile-screen {
+            background: var(--cream);
+        }
+
+        .profile-cover {
+            height: 110px;
+            background: linear-gradient(135deg, var(--sky-deep) 0%, var(--sky) 60%, var(--gold) 100%);
+            position: relative;
+        }
+
+        .profile-cover-pattern {
+            position: absolute;
+            inset: 0;
+            background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 1px, transparent 1px, transparent 20px);
+        }
+
+        .profile-back {
+            position: absolute;
+            top: 10px;
+            left: 14px;
+            width: 30px;
+            height: 30px;
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(6px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .profile-options {
+            position: absolute;
+            top: 10px;
+            right: 14px;
+            width: 30px;
+            height: 30px;
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(6px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .profile-avatar-wrap {
+            position: absolute;
+            bottom: -34px;
+            left: 18px;
+        }
+
+        .profile-avatar {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--sky-light), var(--sky-deep));
+            border: 3px solid var(--warm-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .profile-verified-badge {
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            width: 18px;
+            height: 18px;
+            background: var(--sky);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            border: 2px solid var(--warm-white);
+            color: white;
+        }
+
+        .profile-info {
+            padding: 44px 18px 12px;
+            background: var(--warm-white);
+        }
+
+        .profile-name-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .profile-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--charcoal);
+        }
+
+        .profile-handle {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .follow-btn {
+            background: var(--sky);
+            color: white;
+            border: none;
+            padding: 7px 20px;
+            border-radius: 18px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: 0.3px;
+        }
+
+        .profile-bio {
+            font-size: 12px;
+            color: var(--charcoal);
+            line-height: 1.6;
+            margin-top: 8px;
+        }
+
+        .profile-chips {
+            display: flex;
+            gap: 6px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+
+        .chip {
+            background: var(--parchment);
+            color: var(--sky-deep);
+            font-size: 10px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 10px;
+        }
+
+        .profile-stats {
+            display: flex;
+            padding: 12px 18px;
+            background: var(--warm-white);
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            gap: 0;
+        }
+
+        .pstat {
+            flex: 1;
+            text-align: center;
+        }
+
+        .pstat-num {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--charcoal);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .pstat-label {
+            font-size: 10px;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .pstat+.pstat {
+            border-left: 1px solid rgba(0, 0, 0, 0.07);
+        }
+
+        .profile-tabs {
+            display: flex;
+            background: var(--warm-white);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        }
+
+        .ptab {
+            flex: 1;
+            text-align: center;
+            padding: 10px 0;
+            font-size: 18px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            color: var(--soft);
+        }
+
+        .ptab.active {
+            border-bottom-color: var(--sky);
+            color: var(--sky);
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+            background: var(--parchment);
+        }
+
+        .grid-item {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #1B6CA8, #0D3F6B);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .grid-item:nth-child(2) {
+            background: linear-gradient(135deg, #0D3F6B, #1a4a2e);
+        }
+
+        .grid-item:nth-child(3) {
+            background: linear-gradient(135deg, #C49A2A, #8B6914);
+        }
+
+        .grid-item:nth-child(4) {
+            background: linear-gradient(135deg, #1a4a2e, #2d7a4f);
+        }
+
+        .grid-item:nth-child(5) {
+            background: linear-gradient(135deg, #3A8FCC, #1B6CA8);
+        }
+
+        .grid-item:nth-child(6) {
+            background: linear-gradient(135deg, #0D3F6B, #C49A2A);
+        }
+
+        .grid-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent 40%, rgba(0, 0, 0, 0.4));
+        }
+
+        .grid-views {
+            position: absolute;
+            bottom: 5px;
+            left: 6px;
+            font-size: 9px;
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 600;
+            z-index: 1;
+        }
+
+        /* ============ SCREEN 4: LIVE STREAM ============ */
+        .live-screen {
+            background: #000;
+        }
+
+        .live-bg {
+            height: 500px;
+            background: linear-gradient(180deg, #0a0a0a 0%, #1B2A1A 40%, #0f1f0f 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .live-glow {
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(27, 108, 168, 0.3), transparent 70%);
+            border-radius: 50%;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 0.4;
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            50% {
+                opacity: 0.8;
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+        }
+
+        .live-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .live-badge {
+            background: var(--red);
+            color: white;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 4px;
+            letter-spacing: 1px;
+            animation: livePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes livePulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        .live-viewers {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(6px);
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .live-close {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .live-speaker-area {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .live-speaker-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--sky-light), var(--sky-deep));
+            border: 3px solid rgba(196, 154, 42, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: white;
+            position: relative;
+        }
+
+        .live-speaker-ring {
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            border: 2px solid rgba(196, 154, 42, 0.3);
+            animation: speakerRing 2s linear infinite;
+        }
+
+        @keyframes speakerRing {
+            0% {
+                transform: scale(1);
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: scale(1.4);
+                opacity: 0;
+            }
+        }
+
+        .live-speaker-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: white;
+            text-align: center;
+        }
+
+        .live-speaker-title {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.6);
+            text-align: center;
+        }
+
+        .live-sermon-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: white;
+            text-align: center;
+            padding: 0 24px;
+            line-height: 1.4;
+        }
+
+        .live-sermon-title em {
+            color: var(--gold-light);
+        }
+
+        .live-comments {
+            padding: 8px 12px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .live-comment {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 6px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .live-comment-avatar {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--sky);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: white;
+            font-weight: 700;
+        }
+
+        .live-comment-body {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.4;
+        }
+
+        .live-comment-name {
+            font-weight: 700;
+            color: var(--gold-light);
+        }
+
+        .live-emoji-bar {
+            display: flex;
+            gap: 6px;
+            padding: 0 12px 6px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .live-emoji {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(4px);
+            border-radius: 16px;
+            padding: 4px 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .live-input-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px 10px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            position: relative;
+            z-index: 2;
+        }
+
+        .live-input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 18px;
+            padding: 7px 14px;
+            color: white;
+            font-size: 12px;
+            font-family: 'DM Sans', sans-serif;
+            outline: none;
+        }
+
+        .live-send {
+            width: 32px;
+            height: 32px;
+            background: var(--sky);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            flex-shrink: 0;
+        }
+
+        .live-give-btn {
+            background: var(--gold);
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 14px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        /* LABEL TAGS */
+        .screen-tag {
+            position: absolute;
+            top: 12px;
+            left: -8px;
+            background: var(--gold);
+            color: var(--sky-deep);
+            font-size: 9px;
+            font-weight: 800;
+            padding: 4px 12px 4px 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 0 4px 4px 0;
+            box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+            z-index: 20;
+        }
+
+        /* DIVIDER */
+        .section-divider {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--sky));
+            border-radius: 2px;
+            margin: 4px 0 16px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 800px) {
+            .screens-row {
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HERO -->
+    <div class="hero">
+        <div class="hero-orb hero-orb-1"></div>
+        <div class="hero-orb hero-orb-2"></div>
+        <div class="hero-eyebrow">✦ Platform Design System</div>
+        <span class="hero-cross">✝</span>
+        <h1>Grace<span>Space</span></h1>
+        <p class="hero-sub">A faith-first social platform for Christians to share, pray, stream, and grow together in
+            community.</p>
+        <div class="hero-version-badge">
+            <div class="hero-stat">
+                <div class="hero-stat-num">4</div>
+                <div class="hero-stat-label">Screens</div>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat">
+                <div class="hero-stat-num">V1.0</div>
+                <div class="hero-stat-label">Version</div>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat">
+                <div class="hero-stat-num">2</div>
+                <div class="hero-stat-label">Typefaces</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="screens-wrapper">
+
+        <!-- ROW 1: FEED + REELS -->
+        <div class="screen-section">
+            <div class="screen-label">01 — Core Screens</div>
+            <div class="screen-title">Home Feed &amp; Short Videos</div>
+            <div class="screen-desc">The heart of GraceSpace — a curated Christian feed combining posts, prayer
+                requests, and scripture, alongside a vertical short video experience inspired by TikTok.</div>
+            <div class="screens-row">
+
+                <!-- PHONE 1: FEED -->
+                <div class="phone-wrap">
+                    <div class="phone feed-screen" style="position:relative;">
+                        <div class="screen-tag">Home Feed</div>
+                        <div class="notch">
+                            <div class="notch-pill">
+                                <div class="notch-cam"></div>
+                                <div class="notch-speaker"></div>
+                                <div class="notch-cam"></div>
+                            </div>
+                        </div>
+                        <div class="status-bar"><span>9:41</span>
+                            <div class="status-icons">▲ ● ▮▮▮</div>
+                        </div>
+
+                        <div class="app-header">
+                            <div class="app-logo">Grace<span>Space</span></div>
+                            <div class="header-icons">
+                                <div class="hicon">🔔<div class="badge-dot"></div>
+                                </div>
+                                <div class="hicon">✉️</div>
+                            </div>
+                        </div>
+
+                        <!-- Stories -->
+                        <div class="stories-row">
+                            <div class="story-item">
+                                <div class="story-ring add">
+                                    <div class="story-avatar" style="background:var(--parchment);font-size:22px;">＋
+                                    </div>
+                                </div>
+                                <div class="story-name">Your Story</div>
+                            </div>
+                            <div class="story-item">
+                                <div class="story-ring">
+                                    <div class="story-avatar"
+                                        style="background:linear-gradient(135deg,#1B6CA8,#0D3F6B);color:white;font-weight:700;font-family:'Playfair Display',serif;">
+                                        P</div>
+                                </div>
+                                <div class="story-name">Pastor James</div>
+                            </div>
+                            <div class="story-item">
+                                <div class="story-ring">
+                                    <div class="story-avatar"
+                                        style="background:linear-gradient(135deg,#1a7a45,#0d3f22);color:white;font-weight:700;font-family:'Playfair Display',serif;">
+                                        G</div>
+                                </div>
+                                <div class="story-name">Grace Choir</div>
+                            </div>
+                            <div class="story-item">
+                                <div class="story-ring">
+                                    <div class="story-avatar"
+                                        style="background:linear-gradient(135deg,#C49A2A,#8B6914);color:white;font-weight:700;font-family:'Playfair Display',serif;">
+                                        G</div>
+                                </div>
+                                <div class="story-name">Gbemisolami</div>
+                            </div>
+                            <div class="story-item">
+                                <div class="story-ring">
+                                    <div class="story-avatar"
+                                        style="background:linear-gradient(135deg,#6B3CA8,#3D1F6B);color:white;font-weight:700;font-family:'Playfair Display',serif;">
+                                        D</div>
+                                </div>
+                                <div class="story-name">David M.</div>
+                            </div>
+                        </div>
+
+                        <!-- Tabs -->
+                        <div class="feed-tabs">
+                            <div class="feed-tab active">For You</div>
+                            <div class="feed-tab">Following</div>
+                            <div class="feed-tab">Churches</div>
+                            <div class="feed-tab">Prayer</div>
+                        </div>
+
+                        <!-- Post 1 -->
+                        <div class="post-card">
+                            <div class="post-header">
+                                <div class="post-avatar">J</div>
+                                <div class="post-meta">
+                                    <div class="post-name">Pastor James Okafor <span class="verified">✓</span></div>
+                                    <div class="post-time">2 hours ago · Redeemed Chapel</div>
+                                </div>
+                                <div class="post-more">···</div>
+                            </div>
+                            <div class="post-image">
+                                <div class="post-image-text">"The Lord is my shepherd; I shall not want."</div>
+                                <div class="verse-tag">Psalm 23:1</div>
+                            </div>
+                            <div class="post-caption">Sunday morning reminder 🙏 No matter what you're facing this week,
+                                His
+                                grace is sufficient. <b>#FaithOverFear</b></div>
+                            <div class="post-actions">
+                                <div class="paction active"><span class="paction-icon">🙏</span> 1.2k</div>
+                                <div class="paction"><span class="paction-icon">💬</span> 84</div>
+                                <div class="paction"><span class="paction-icon">↗</span> Share</div>
+                                <div class="paction"><span class="paction-icon">🔖</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Prayer Request -->
+                        <div class="prayer-card" style="margin: 0 12px 8px; border-radius: 10px;">
+                            <div class="prayer-label">🙏 Prayer Request</div>
+                            <div class="prayer-text">"Please join your faith with mine as we pray for the peace of our
+                                nation."</div>
+                            <div class="prayer-meta">
+                                <div class="prayer-person">
+                                    <div class="story-avatar"
+                                        style="width:24px;height:24px;background:linear-gradient(135deg,#1a7a45,#0d3f22);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:white;font-weight:700;">
+                                        A</div>
+                                    <div>
+                                        <div class="prayer-name">Kytana.</div>
+                                        <div class="pray-count">247 praying</div>
+                                    </div>
+                                </div>
+                                <button class="pray-btn">🙏 Pray</button>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Nav -->
+                        <div class="bottom-nav">
+                            <div class="bnav-item active">
+                                <div class="bnav-icon">🏠</div>
+                                <div class="bnav-label" style="color:var(--sky);">Home</div>
+                            </div>
+                            <div class="bnav-item">
+                                <div class="bnav-icon">🎬</div>
+                                <div class="bnav-label">Reels</div>
+                            </div>
+                            <div class="bnav-item">
+                                <div class="bnav-post-btn">✝</div>
+                                <div class="bnav-label" style="margin-top:6px;">Post</div>
+                            </div>
+                            <div class="bnav-item">
+                                <div class="bnav-icon">👥</div>
+                                <div class="bnav-label">Groups</div>
+                            </div>
+                            <div class="bnav-item">
+                                <div class="bnav-icon">👤</div>
+                                <div class="bnav-label">Profile</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PHONE 2: REELS -->
+
+                <div class="phone-wrap">
+                    <div class="phone dark reels-screen" style="position:relative;">
+                        <div class="screen-tag" style="background:var(--sky);color:white;">Short Video</div>
+                        <div class="notch" style="background:#000;">
+                            <div class="notch-pill">
+                                <div class="notch-cam"></div>
+                                <div class="notch-speaker"></div>
+                                <div class="notch-cam"></div>
+                            </div>
+                        </div>
+                        <div class="status-bar light" style="background:#000;"><span>9:41</span>
+                            <div class="status-icons">▲ ● ▮▮▮</div>
+                        </div>
+
+                        <div class="reel-bg">
+                            <div class="reel-overlay-text">
+                                "Be still and know that <em>I am God</em>"
+                                <br>
+                                <div class="reel-verse-chip">Psalm 46:10</div>
+                            </div>
+
+                            <div class="reel-actions-side">
+                                <div class="reel-action">
+                                    <div class="reel-avatar-ring">
+                                        <div class="reel-avatar-inner">D</div>
+                                    </div>
+                                    <div class="reel-follow-plus">+</div>
+                                </div>
+                                <div class="reel-action">
+                                    <div class="reel-action-icon">🙏</div>
+                                    <div class="reel-action-label">14.2k</div>
+                                </div>
+                                <div class="reel-action">
+                                    <div class="reel-action-icon">💬</div>
+                                    <div class="reel-action-label">328</div>
+                                </div>
+                                <div class="reel-action">
+                                    <div class="reel-action-icon">↗</div>
+                                    <div class="reel-action-label">Share</div>
+                                </div>
+                                <div class="reel-action">
+                                    <div class="reel-action-icon">🎵</div>
+                                    <div class="reel-action-label">Audio</div>
+                                </div>
+                            </div>
+
+                            <div class="reel-info">
+                                <div class="reel-user">
+                                    <div class="reel-username">@DavidMinistries ✓</div>
+                                </div>
+                                <div class="reel-caption">Morning devotional 🌅 Start your week anchored in His word. Be
+                                    still and trust the process God has for you.</div>
+                                <div class="reel-tags">
+                                    <span class="reel-tag">#BeStill</span>
+                                    <span class="reel-tag">#Devotional</span>
+                                    <span class="reel-tag">#Faith</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="reel-bar">
+                            <span style="font-size:14px;color:rgba(255,255,255,0.6);">◀◀</span>
+                            <div class="reel-progress">
+                                <div class="reel-progress-fill"></div>
+                            </div>
+                            <div class="reel-time">1:24 / 2:48</div>
+                            <span style="font-size:14px;color:rgba(255,255,255,0.6);">▶▶</span>
+                        </div>
+
+                        <div class="bottom-nav" style="background:#000;border-top:1px solid rgba(255,255,255,0.08);">
+                            <div class="bnav-item">
+                                <div class="bnav-icon">🏠</div>
+                                <div class="bnav-label" style="color:rgba(255,255,255,0.4);">Home</div>
+                            </div>
+                            <div class="bnav-item active">
+                                <div class="bnav-icon">🎬</div>
+                                <div class="bnav-label" style="color:var(--sky);">Reels</div>
+                            </div>
+                            <div class="bnav-item">
+                                <div class="bnav-post-btn">✝</div>
+                                <div class="bnav-label" style="color:rgba(255,255,255,0.4);margin-top:6px;">Post</div>
+                            </div>
+                            <div class="bnav-item">
+                                <div class="bnav-icon">👥</div>
+                                <div class="bnav-label" style="color:rgba(255,255,255,0.4);">Groups</div>
+                            </div>
+                            <div class="bnav-item">
+                                <div class="bnav-icon">👤</div>
+                                <div class="bnav-label" style="color:rgba(255,255,255,0.4);">Profile</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ROW 2: PROFILE + LIVE -->
+
+        <div class="screen-section">
+            <div class="screen-label">02 — Creator &amp; Ministry Screens</div>
+            <div class="screen-title">Creator Profile &amp; Live Stream</div>
+            <div class="screen-desc">Ministry and creator profiles with verified badges, content grids, and stats. Plus
+                a full live streaming experience with real-time prayer and a built-in giving button.</div>
+            <div class="screens-row">
+
+                <!-- PHONE 3: PROFILE -->
+                <div class="phone-wrap">
+                    <div class="phone feed-screen" style="position:relative;">
+                        <div class="screen-tag">Creator Profile</div>
+                        <div class="notch">
+                            <div class="notch-pill">
+                                <div class="notch-cam"></div>
+                                <div class="notch-speaker"></div>
+                                <div class="notch-cam"></div>
+                            </div>
+                        </div>
+                        <div class="status-bar"><span>9:41</span>
+                            <div class="status-icons">▲ ● ▮▮▮</div>
+                        </div>
+
+                        <div class="profile-cover">
+                            <div class="profile-cover-pattern"></div>
+                            <div class="profile-back">←</div>
+                            <div class="profile-options">···</div>
+                            <div class="profile-avatar-wrap">
+                                <div class="profile-avatar">J<div class="profile-verified-badge">✓</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="profile-info">
+                            <div class="profile-name-row">
+                                <div>
+                                    <div class="profile-name">Pastor James Okafor</div>
+                                    <div class="profile-handle">@pastorjamesokafor · Redeemed Chapel, Lagos</div>
+                                </div>
+                                <button class="follow-btn">Follow</button>
+                            </div>
+                            <div class="profile-bio">Senior Pastor @RedeemedChapelLagos 🏛️ | Author | Speaker | "Grace
+                                is
+                                not a license to sin, it's power to overcome."</div>
+                            <div class="profile-chips">
+                                <div class="chip">✝ Pastor</div>
+                                <div class="chip">🎤 Speaker</div>
+                                <div class="chip">📖 Author</div>
+                                <div class="chip">🇳🇬 Lagos</div>
+                            </div>
+                        </div>
+
+                        <div class="profile-stats">
+                            <div class="pstat">
+                                <div class="pstat-num">124</div>
+                                <div class="pstat-label">Posts</div>
+                            </div>
+                            <div class="pstat">
+                                <div class="pstat-num">48.2k</div>
+                                <div class="pstat-label">Followers</div>
+                            </div>
+                            <div class="pstat">
+                                <div class="pstat-num">1,204</div>
+                                <div class="pstat-label">Following</div>
+                            </div>
+                            <div class="pstat">
+                                <div class="pstat-num">2.1M</div>
+                                <div class="pstat-label">Views</div>
+                            </div>
+                        </div>
+
+                        <div class="profile-tabs">
+                            <div class="ptab active">⊞</div>
+                            <div class="ptab">▶</div>
+                            <div class="ptab">🔖</div>
+                            <div class="ptab">🙏</div>
+                        </div>
+
+                        <div class="profile-grid">
+                            <div class="grid-item">✝<div class="grid-overlay"></div>
+                                <div class="grid-views">▶ 12k</div>
+                            </div>
+                            <div class="grid-item">🙏<div class="grid-overlay"></div>
+                                <div class="grid-views">▶ 8.4k</div>
+                            </div>
+                            <div class="grid-item">📖<div class="grid-overlay"></div>
+                                <div class="grid-views">▶ 21k</div>
+                            </div>
+                            <div class="grid-item">🎵<div class="grid-overlay"></div>
+                                <div class="grid-views">▶ 5.2k</div>
+                            </div>
+                            <div class="grid-item">⛪<div class="grid-overlay"></div>
+                                <div class="grid-views">▶ 44k</div>
+                            </div>
+                            <div class="grid-item">🕊️<div class="grid-overlay"></div>
+                                <div class="grid-views">▶ 9.7k</div>
+                            </div>
+                        </div>
+
+                        <div class="bottom-nav">
+                            <div class="bnav-item">
+                                <div class="bnav-icon">🏠</div>
+                                <div class="bnav-label">Home</div>
+                            </div>
+                            <div class="bnav-item">
+                                <div class="bnav-icon">🎬</div>
+                                <div class="bnav-label">Reels</div>
+                            </div>
+                            <div class="bnav-item">
+                                <div class="bnav-post-btn">✝</div>
+                                <div class="bnav-label" style="margin-top:6px;">Post</div>
+                            </div>
+                            <div class="bnav-item">
+                                <div class="bnav-icon">👥</div>
+                                <div class="bnav-label">Groups</div>
+                            </div>
+                            <div class="bnav-item active">
+                                <div class="bnav-icon">👤</div>
+                                <div class="bnav-label" style="color:var(--sky);">Profile</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PHONE 4: LIVE STREAM -->
+                <div class="phone-wrap">
+                    <div class="phone dark live-screen" style="position:relative;">
+                        <div class="screen-tag" style="background:var(--red);color:white;">🔴 Live Stream</div>
+                        <div class="notch" style="background:#000;">
+                            <div class="notch-pill">
+                                <div class="notch-cam"></div>
+                                <div class="notch-speaker"></div>
+                                <div class="notch-cam"></div>
+                            </div>
+                        </div>
+                        <div class="status-bar light" style="background:#000;"><span>9:41</span>
+                            <div class="status-icons">▲ ● ▮▮▮</div>
+                        </div>
+
+                        <div class="live-bg">
+                            <div class="live-glow"></div>
+
+                            <div class="live-header">
+                                <div class="live-badge">● LIVE</div>
+                                <div class="live-viewers">👁 3,847 watching</div>
+                                <div class="live-close">✕</div>
+                            </div>
+
+                            <div class="live-speaker-area">
+                                <div class="live-speaker-avatar">
+                                    J
+                                    <div class="live-speaker-ring"></div>
+                                </div>
+                                <div class="live-speaker-name">Pastor James Okafor ✓</div>
+                                <div class="live-speaker-title">Redeemed Chapel, Lagos</div>
+                                <div class="live-sermon-title">"Walking in <em>Divine Purpose</em> — Sunday Service"
+                                </div>
+                            </div>
+
+                            <div class="live-comments">
+                                <div class="live-comment">
+                                    <div class="live-comment-avatar">A</div>
+                                    <div class="live-comment-body"><span class="live-comment-name">Ada C.</span> This is
+                                        so
+                                        powerful! 🙌 God bless you Pastor</div>
+                                </div>
+                                <div class="live-comment">
+                                    <div class="live-comment-avatar" style="background:var(--green);">K</div>
+                                    <div class="live-comment-body"><span class="live-comment-name">Kolade</span>
+                                        Watching
+                                        from Ibadan 🙏🏾 Amen!</div>
+                                </div>
+                                <div class="live-comment">
+                                    <div class="live-comment-avatar" style="background:var(--gold);">M</div>
+                                    <div class="live-comment-body"><span class="live-comment-name">Mary O.</span> This
+                                        message changed my life 💫</div>
+                                </div>
+                            </div>
+
+                            <div class="live-emoji-bar">
+                                <div class="live-emoji">🙏</div>
+                                <div class="live-emoji">🔥</div>
+                                <div class="live-emoji">❤️</div>
+                                <div class="live-emoji">🙌</div>
+                                <div class="live-emoji">✝</div>
+                            </div>
+
+                            <div class="live-input-row">
+                                <input class="live-input" placeholder="Say amen... 🙏" readonly>
+                                <button class="live-give-btn">🎁 Give</button>
+                                <button class="live-send">↑</button>
+                            </div>
+                        </div>
+
+                        <div
+                            style="background:#000;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;">
+                            <div style="display:flex;gap:16px;">
+                                <div style="text-align:center;">
+                                    <div style="font-size:14px;font-weight:700;color:white;">3,847</div>
+                                    <div style="font-size:9px;color:rgba(255,255,255,0.4);">Watching</div>
+                                </div>
+                                <div style="text-align:center;">
+                                    <div style="font-size:14px;font-weight:700;color:var(--gold);">₦284k</div>
+                                    <div style="font-size:9px;color:rgba(255,255,255,0.4);">Given Today</div>
+                                </div>
+                                <div style="text-align:center;">
+                                    <div style="font-size:14px;font-weight:700;color:white;">1:12:04</div>
+                                    <div style="font-size:9px;color:rgba(255,255,255,0.4);">Duration</div>
+                                </div>
+                            </div>
+                            <button
+                                style="background:var(--sky);color:white;border:none;padding:7px 14px;border-radius:14px;font-size:11px;font-weight:700;cursor:pointer;">Share
+                                Live</button>
+                        </div>
+
+                        <div class="bottom-nav" style="background:#000;border-top:1px solid rgba(255,255,255,0.06);">
+                            <div class="bnav-item">
+                                <div class="bnav-icon">🏠</div>
+                                <div class="bnav-label" style="color:rgba(255,255,255,0.3);">Home</div>
+                            </div>
+                            <div class="bnav-item">
+                                <div class="bnav-icon">🎬</div>
+                                <div class="bnav-label" style="color:rgba(255,255,255,0.3);">Reels</div>
+                            </div>
+                            <div class="bnav-item">
+                                <div class="bnav-post-btn"
+                                    style="background:linear-gradient(135deg,var(--red),#8B1A14);">●
+                                </div>
+                                <div class="bnav-label" style="color:rgba(255,255,255,0.3);margin-top:6px;">Live</div>
+                            </div>
+                            <div class="bnav-item">
+                                <div class="bnav-icon">👥</div>
+                                <div class="bnav-label" style="color:rgba(255,255,255,0.3);">Groups</div>
+                            </div>
+                            <div class="bnav-item">
+                                <div class="bnav-icon">👤</div>
+                                <div class="bnav-label" style="color:rgba(255,255,255,0.3);">Profile</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- DESIGN NOTES -->
+
+        <div class="screen-section">
+            <div class="screen-label">03 — Design System</div>
+            <div class="screen-title">Colours, Type &amp; Principles</div>
+            <div style="display:flex;gap:24px;flex-wrap:wrap;margin-top:12px;">
+                <div
+                    style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:24px;flex:1;min-width:260px;">
+                    <div
+                        style="font-family:'Playfair Display',serif;color:var(--gold);font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;">
+                        Colour Palette</div>
+                    <div style="display:flex;flex-direction:column;gap:8px;">
+                        <div style="display:flex;align-items:center;gap:12px;">
+                            <div style="width:36px;height:36px;border-radius:8px;background:#0D3F6B;"></div>
+                            <div>
+                                <div style="color:white;font-size:12px;font-weight:600;">Deep Navy</div>
+                                <div style="color:rgba(255,255,255,0.4);font-size:11px;">#0D3F6B · Primary brand</div>
+                            </div>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:12px;">
+                            <div style="width:36px;height:36px;border-radius:8px;background:#1B6CA8;"></div>
+                            <div>
+                                <div style="color:white;font-size:12px;font-weight:600;">Sky Blue</div>
+                                <div style="color:rgba(255,255,255,0.4);font-size:11px;">#1B6CA8 · Actions & links</div>
+                            </div>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:12px;">
+                            <div style="width:36px;height:36px;border-radius:8px;background:#C49A2A;"></div>
+                            <div>
+                                <div style="color:white;font-size:12px;font-weight:600;">Sacred Gold</div>
+                                <div style="color:rgba(255,255,255,0.4);font-size:11px;">#C49A2A · Prayer & highlights
+                                </div>
+                            </div>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:12px;">
+                            <div
+                                style="width:36px;height:36px;border-radius:8px;background:#FAF7F2;border:1px solid rgba(255,255,255,0.1);">
+                            </div>
+                            <div>
+                                <div style="color:white;font-size:12px;font-weight:600;">Warm Cream</div>
+                                <div style="color:rgba(255,255,255,0.4);font-size:11px;">#FAF7F2 · Background surfaces
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:24px;flex:1;min-width:260px;">
+                    <div
+                        style="font-family:'Playfair Display',serif;color:var(--gold);font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;">
+                        Typography</div>
+                    <div
+                        style="font-family:'Playfair Display',serif;font-size:26px;color:white;font-weight:700;margin-bottom:4px;">
+                        Playfair Display</div>
+                    <div style="color:rgba(255,255,255,0.4);font-size:11px;margin-bottom:16px;">Headings, scripture
+                        quotes, names, brand wordmark</div>
+                    <div
+                        style="font-family:'DM Sans',sans-serif;font-size:18px;color:white;font-weight:400;margin-bottom:4px;">
+                        DM Sans Regular</div>
+                    <div style="color:rgba(255,255,255,0.4);font-size:11px;">Body text, captions, UI labels, navigation
+                    </div>
+                    <div style="margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.08);">
+                        <div
+                            style="font-family:'Playfair Display',serif;font-style:italic;color:var(--gold-light);font-size:14px;line-height:1.6;">
+                            "He who has faith has all things. He who lacks faith lacks all things." — Joshua Ayotope
+                        </div>
+                    </div>
+                </div>
+                <div
+                    style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:24px;flex:1;min-width:260px;">
+                    <div
+                        style="font-family:'Playfair Display',serif;color:var(--gold);font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;">
+                        Design Principles</div>
+                    <div style="display:flex;flex-direction:column;gap:12px;">
+                        <div>
+                            <div style="color:white;font-size:13px;font-weight:600;margin-bottom:2px;">✝ Faith-First
+                            </div>
+                            <div style="color:rgba(255,255,255,0.5);font-size:12px;line-height:1.5;">Every design
+                                decision reflects reverence, warmth, and spiritual intention</div>
+                        </div>
+                        <div>
+                            <div style="color:white;font-size:13px;font-weight:600;margin-bottom:2px;">🕊️ Safe &
+                                Trustworthy</div>
+                            <div style="color:rgba(255,255,255,0.5);font-size:12px;line-height:1.5;">Clean, uncluttered
+                                surfaces that feel like a sanctuary, not a marketplace</div>
+                        </div>
+                        <div>
+                            <div style="color:white;font-size:13px;font-weight:600;margin-bottom:2px;">🌍 African &
+                                Global</div>
+                            <div style="color:rgba(255,255,255,0.5);font-size:12px;line-height:1.5;">Warm tones, bold
+                                typography that serves a diverse global Christian audience</div>
+                        </div>
+                        <div>
+                            <div style="color:white;font-size:13px;font-weight:600;margin-bottom:2px;">⚡ Fast &
+                                Accessible</div>
+                            <div style="color:rgba(255,255,255,0.5);font-size:12px;line-height:1.5;">Optimised for
+                                lower-bandwidth environments; readable at all sizes</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
